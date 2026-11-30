@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencias
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +8,80 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# Variables de entorno y secretos (ningún .env se sube a Git)
+.env
+.env.*
+.env*
+*.env
 
-# next.js
+# Next.js / Turbopack / Compilación
 /.next/
 /out/
-
-# production
 /build
+/dist
+.turbo
 
-# misc
-.DS_Store
-*.pem
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
 
-# debug
+# Testing y cobertura
+/coverage
+/.nyc_output
+*.lcov
+
+# Logs y diagnósticos
+logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Cachés y temporales
+.npm
+.eslintcache
+.stylelintcache
+.cache
+.parcel-cache
+.temp
+.tmp
 
-# vercel
+# Despliegue (Vercel / Netlify)
 .vercel
+.netlify
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Certificados y llaves privadas locales
+*.pem
+*.key
+*.crt
+
+# IDEs y editores
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Agentes de IA locales
+/.agents
+/.claude
+/.windsurf
+skills-lock.json
+
+# Archivos del Sistema Operativo (Windows / macOS / Linux)
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
