@@ -63,9 +63,9 @@ export default function CustomTable<TData extends RowData, TValue = any>({
   modalConfirma = false,
   descripcionConfirmacion,
 }: DataTableProps<TData, TValue>) {
-  const table = useTable({
+  const table = useTable<{}, TData>({
     _features: {},
-    columns,
+    columns: columns as ColumnDef<{}, TData, unknown>[],
     data,
     meta: meta as TableMeta<{}, TData>,
   });
