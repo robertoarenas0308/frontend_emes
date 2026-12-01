@@ -1,7 +1,7 @@
-import { RowData } from '@tanstack/react-table';
+import { RowData, TableFeatures } from '@tanstack/react-table';
 
 declare module '@tanstack/react-table' {
-  interface TableMeta<TData extends RowData> {
+  interface TableMeta<TFeatures extends TableFeatures, TData extends RowData> {
     onViewDetail?: (row: TData) => void;
     onEdit?: (row: TData) => void;
     onDelete?: (row: TData) => void;
