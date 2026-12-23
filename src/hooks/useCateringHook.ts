@@ -33,6 +33,8 @@ export function useCateringHook() {
   );
   const [cateringAEliminar, setCateringAEliminar] =
     useState<PedidoCateringItem | null>(null);
+  const [cateringAEditar, setCateringAEditar] =
+    useState<PedidoCateringItem | null>(null);
 
   const zonasQuery = useQuery({
     queryKey: ['zonas', 'catalogo'],
@@ -218,6 +220,80 @@ export function useCateringHook() {
     eliminarCateringMutation.mutate(cateringAEliminar.id);
   };
 
+  const actualizarZonaTareaMutation = useMutation({
+    mutationFn: ({
+      tareaZonaId,
+      zonaId,
+    }: {
+      tareaZonaId: string;
+      zonaId: string;
+    }) => cateringService.actualizarZonaTareaCatering(tareaZonaId, zonaId),
+    onSuccess: () => {
+      toast.success('Zona de tarea actualizada.');
+      queryClient.invalidateQueries({ queryKey: ['catering', 'pedidos'] });
+      queryClient.invalidateQueries({ queryKey: ['plan-del-dia'] });
+      queryClient.invalidateQueries({ queryKey: ['tablero'] });
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message || 'No se pudo actualizar la zona.';
+      toast.error(Array.isArray(msg) ? msg[0] : msg);
+    },
+  });
+
+  const actualizarHoraTareaMutation = useMutation({
+    mutationFn: ({
+      tareaZonaId,
+      horaLimite,
+    }: {
+      tareaZonaId: string;
+      horaLimite: string | null;
+    }) => cateringService.actualizarHoraTareaCatering(tareaZonaId, horaLimite),
+    onSuccess: () => {
+      toast.success('Hora límite de tarea actualizada.');
+      queryClient.invalidateQueries({ queryKey: ['catering', 'pedidos'] });
+      queryClient.invalidateQueries({ queryKey: ['plan-del-dia'] });
+      queryClient.invalidateQueries({ queryKey: ['tablero'] });
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message ||
+        'No se pudo actualizar la hora límite.';
+      toast.error(Array.isArray(msg) ? msg[0] : msg);
+    },
+  });
+
+  const actualizarNombreCateringMutation = useMutation({
+    mutationFn: ({
+      pedidoCateringId,
+      nombreCliente,
+    }: {
+      pedidoCateringId: string;
+      nombreCliente: string;
+    }) =>
+      cateringService.actualizarNombreCatering(pedidoCateringId, nombreCliente),
+    onSuccess: () => {
+      toast.success('Nombre del catering actualizado.');
+      queryClient.invalidateQueries({ queryKey: ['catering', 'pedidos'] });
+      queryClient.invalidateQueries({ queryKey: ['plan-del-dia'] });
+      queryClient.invalidateQueries({ queryKey: ['tablero'] });
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message ||
+        'No se pudo actualizar el nombre del catering.';
+      toast.error(Array.isArray(msg) ? msg[0] : msg);
+    },
+  });
+
+  const pedidosProgramados = pedidosQuery.data?.data || [];
+  const cateringAEditarActual = cateringAEditar
+    ? pedidosProgramados.find((p) => p.id === cateringAEditar.id) ||
+      cateringAEditar
+    : null;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!cliente.trim()) {
@@ -249,9 +325,32 @@ export function useCateringHook() {
       guardarEnCatalogoMutation.mutate(paso),
     guardandoCatalogoId,
     puedeCrearPlantilla: can('PLANTILLA_TAREA_CATERING_CREAR'),
-    pedidosProgramados: pedidosQuery.data?.data || [],
+    pedidosProgramados,
     isLoadingPedidos: pedidosQuery.isLoading,
+    puedeEditarCatering: can('PEDIDOS_CATERING_EDITAR'),
     puedeEliminarCatering: can('PEDIDOS_CATERING_ELIMINAR'),
+    cateringAEditar: cateringAEditarActual,
+    abrirEditarCatering: (pedido: PedidoCateringItem) =>
+      setCateringAEditar(pedido),
+    cerrarEditarCatering: () => setCateringAEditar(null),
+    actualizarZonaTareaCatering: (tareaZonaId: string, zonaId: string) =>
+      actualizarZonaTareaMutation.mutate({ tareaZonaId, zonaId }),
+    actualizarHoraTareaCatering: (
+      tareaZonaId: string,
+      horaLimite: string | null,
+    ) => actualizarHoraTareaMutation.mutate({ tareaZonaId, horaLimite }),
+    actualizarNombreCatering: (
+      pedidoCateringId: string,
+      nombreCliente: string,
+    ) =>
+      actualizarNombreCateringMutation.mutate({
+        pedidoCateringId,
+        nombreCliente,
+      }),
+    isUpdatingTareaCatering:
+      actualizarZonaTareaMutation.isPending ||
+      actualizarHoraTareaMutation.isPending ||
+      actualizarNombreCateringMutation.isPending,
     cateringAEliminar,
     solicitarEliminarCatering: (pedido: PedidoCateringItem) =>
       setCateringAEliminar(pedido),

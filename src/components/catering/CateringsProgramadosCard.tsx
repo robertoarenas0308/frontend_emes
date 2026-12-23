@@ -2,22 +2,26 @@
 
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
-import { Loader2, Trash2 } from 'lucide-react';
+import { Loader2, Pencil, Trash2 } from 'lucide-react';
 import { PedidoCateringItem } from '@/types';
 
 interface CateringsProgramadosCardProps {
   pedidos: PedidoCateringItem[];
   isLoading: boolean;
+  puedeEditar: boolean;
   puedeEliminar: boolean;
   isDeleting: boolean;
+  onEditar: (pedido: PedidoCateringItem) => void;
   onEliminar: (pedido: PedidoCateringItem) => void;
 }
 
 export function CateringsProgramadosCard({
   pedidos,
   isLoading,
+  puedeEditar,
   puedeEliminar,
   isDeleting,
+  onEditar,
   onEliminar,
 }: CateringsProgramadosCardProps) {
   const [hoyStr, setHoyStr] = useState('');
@@ -103,6 +107,17 @@ export function CateringsProgramadosCard({
                     <span className="font-mono text-xs sm:text-sm text-muted-foreground">
                       {completadas}/{total}
                     </span>
+                  )}
+
+                  {puedeEditar && (
+                    <button
+                      type="button"
+                      onClick={() => onEditar(pedido)}
+                      title="Editar tareas del catering"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
                   )}
 
                   {puedeEliminar && (

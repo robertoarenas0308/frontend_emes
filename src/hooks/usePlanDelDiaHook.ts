@@ -216,6 +216,63 @@ export function usePlanDelDiaHook() {
     moverMananaMutation.mutate(tarea.id);
   };
 
+  const actualizarZonaMutation = useMutation({
+    mutationFn: ({
+      tareaZonaId,
+      zonaId,
+    }: {
+      tareaZonaId: string;
+      zonaId: string;
+    }) => planDelDiaService.actualizarZonaTarea(tareaZonaId, zonaId),
+    onSuccess: () => {
+      toast.success('Zona actualizada');
+      queryClient.invalidateQueries({ queryKey: ['plan-del-dia'] });
+      queryClient.invalidateQueries({ queryKey: ['tablero'] });
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message || 'No se pudo actualizar la zona';
+      toast.error(Array.isArray(msg) ? msg[0] : msg);
+    },
+  });
+
+  const actualizarHoraMutation = useMutation({
+    mutationFn: ({
+      tareaZonaId,
+      horaLimite,
+    }: {
+      tareaZonaId: string;
+      horaLimite: string | null;
+    }) => planDelDiaService.actualizarHoraTarea(tareaZonaId, horaLimite),
+    onSuccess: () => {
+      toast.success('Hora límite actualizada');
+      queryClient.invalidateQueries({ queryKey: ['plan-del-dia'] });
+      queryClient.invalidateQueries({ queryKey: ['tablero'] });
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message ||
+        'No se pudo actualizar la hora límite';
+      toast.error(Array.isArray(msg) ? msg[0] : msg);
+    },
+  });
+
+  const handleCambiarZonaTarea = (tarea: TareaZonaItem, zonaId: string) => {
+    if (!zonaId || zonaId === tarea.zonaId || actualizarZonaMutation.isPending)
+      return;
+    actualizarZonaMutation.mutate({ tareaZonaId: tarea.id, zonaId });
+  };
+
+  const handleCambiarHoraTarea = (tarea: TareaZonaItem, horaHHmm: string) => {
+    if (actualizarHoraMutation.isPending) return;
+    const horaLimite = horaHHmm
+      ? dayjs(`${fechaServicioStr}T${horaHHmm}:00`).toISOString()
+      : null;
+    actualizarHoraMutation.mutate({ tareaZonaId: tarea.id, horaLimite });
+  };
+
   return {
     tabActivo,
     cambiarTab,
@@ -230,7 +287,10 @@ export function usePlanDelDiaHook() {
     isCreating: crearPlanDiaMutation.isPending,
     isDeleting: eliminarPlanDiaMutation.isPending,
     isUpdatingTarea:
-      reabrirMutation.isPending || moverMananaMutation.isPending,
+      reabrirMutation.isPending ||
+      moverMananaMutation.isPending ||
+      actualizarZonaMutation.isPending ||
+      actualizarHoraMutation.isPending,
     tareaAEliminar,
     register,
     errors,
@@ -240,5 +300,7 @@ export function usePlanDelDiaHook() {
     confirmarEliminarTarea,
     handleReabrirTarea,
     handleMoverManana,
+    handleCambiarZonaTarea,
+    handleCambiarHoraTarea,
   };
 }

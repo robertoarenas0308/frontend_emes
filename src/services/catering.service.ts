@@ -48,4 +48,31 @@ export const cateringService = {
     );
     return data;
   },
+
+  actualizarZonaTareaCatering: async (tareaZonaId: string, zonaId: string) => {
+    const { data } = await api.patch(`/tarea_zona/${tareaZonaId}/zona`, {
+      zonaId,
+    });
+    return data;
+  },
+
+  actualizarHoraTareaCatering: async (
+    tareaZonaId: string,
+    horaLimite: string | null,
+  ) => {
+    const { data } = await api.patch(`/tarea_zona/${tareaZonaId}/hora-limite`, {
+      horaLimite,
+    });
+    return data;
+  },
+
+  actualizarNombreCatering: async (
+    pedidoCateringId: string,
+    nombreCliente: string,
+  ) => {
+    const { data } = await api.patch(`/pedido_catering/${pedidoCateringId}`, {
+      nombreCliente,
+    });
+    return data;
+  },
 };

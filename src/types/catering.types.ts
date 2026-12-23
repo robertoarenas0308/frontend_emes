@@ -47,7 +47,10 @@ export interface CreateCateringPayload {
 
 export interface PedidoCateringTareaItem {
   id: string;
+  titulo?: string;
   estado: string;
+  zonaId?: string;
+  horaLimite?: string | null;
   zona?: {
     id: string;
     nombre: string;

@@ -165,7 +165,7 @@ export function ProgramarCateringCard({
                         <span>Agregar a catálogo</span>
                       </button>
                     )}
-
+                      
                     <select
                       value={paso.zonaId}
                       onChange={(e) =>

@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { ModuloGuard } from '@/components/common/modulo-guard';
 import { AgregarPasoCateringModal } from '@/components/catering/AgregarPasoCateringModal';
 import { CateringsProgramadosCard } from '@/components/catering/CateringsProgramadosCard';
+import { EditarCateringModal } from '@/components/catering/EditarCateringModal';
 import { ProgramarCateringCard } from '@/components/catering/ProgramarCateringCard';
 import { ModalConfirmacion } from '@/components/common/modal';
 import { useCateringHook } from '@/hooks';
@@ -36,7 +37,15 @@ function CateringContent() {
     puedeCrearPlantilla,
     pedidosProgramados,
     isLoadingPedidos,
+    puedeEditarCatering,
     puedeEliminarCatering,
+    cateringAEditar,
+    abrirEditarCatering,
+    cerrarEditarCatering,
+    actualizarZonaTareaCatering,
+    actualizarHoraTareaCatering,
+    actualizarNombreCatering,
+    isUpdatingTareaCatering,
     cateringAEliminar,
     solicitarEliminarCatering,
     cancelarEliminarCatering,
@@ -82,9 +91,21 @@ function CateringContent() {
       <CateringsProgramadosCard
         pedidos={pedidosProgramados}
         isLoading={isLoadingPedidos}
+        puedeEditar={puedeEditarCatering}
         puedeEliminar={puedeEliminarCatering}
         isDeleting={isDeletingCatering}
+        onEditar={abrirEditarCatering}
         onEliminar={solicitarEliminarCatering}
+      />
+
+      <EditarCateringModal
+        pedido={cateringAEditar}
+        onClose={cerrarEditarCatering}
+        zonasCatalogo={zonasCatalogo}
+        isUpdating={isUpdatingTareaCatering}
+        onGuardarNombre={actualizarNombreCatering}
+        onCambiarZona={actualizarZonaTareaCatering}
+        onCambiarHora={actualizarHoraTareaCatering}
       />
 
       <AgregarPasoCateringModal
