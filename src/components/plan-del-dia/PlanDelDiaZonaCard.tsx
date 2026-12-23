@@ -19,6 +19,8 @@ interface PlanDelDiaZonaCardProps {
   onReabrir?: (tarea: TareaZonaItem) => void;
   onMoverManana?: (tarea: TareaZonaItem) => void;
   onEliminar?: (tarea: TareaZonaItem) => void;
+  onCambiarZona?: (tarea: TareaZonaItem, zonaId: string) => void;
+  onCambiarHora?: (tarea: TareaZonaItem, horaHHmm: string) => void;
 }
 
 export function PlanDelDiaZonaCard({
@@ -30,6 +32,8 @@ export function PlanDelDiaZonaCard({
   onReabrir,
   onMoverManana,
   onEliminar,
+  onCambiarZona,
+  onCambiarHora,
 }: PlanDelDiaZonaCardProps) {
   return (
     <section className="rounded-xl border border-border bg-card p-4 sm:p-5 lg:p-6">
@@ -89,15 +93,19 @@ export function PlanDelDiaZonaCard({
                   <input
                     type="time"
                     defaultValue={horaInputValue}
+                    disabled={esCompletada || isDeleting}
+                    onChange={(e) => onCambiarHora?.(tarea, e.target.value)}
                     onClick={(e) => e.currentTarget.showPicker?.()}
                     aria-label={`Hora límite de ${tarea.titulo}`}
-                    className="h-9 w-[125px] cursor-pointer rounded-lg border border-border bg-input px-2.5 text-xs sm:text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40"
+                    className="h-9 w-[125px] cursor-pointer rounded-lg border border-border bg-input px-2.5 text-xs sm:text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50"
                   />
 
                   <select
-                    defaultValue={tarea.zonaId}
+                    value={tarea.zonaId}
+                    disabled={esCompletada || isDeleting}
+                    onChange={(e) => onCambiarZona?.(tarea, e.target.value)}
                     aria-label={`Zona de ${tarea.titulo}`}
-                    className="h-9 min-w-[130px] max-w-[170px] rounded-lg border border-border bg-input px-2.5 text-xs sm:text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40"
+                    className="h-9 min-w-[130px] max-w-[170px] rounded-lg border border-border bg-input px-2.5 text-xs sm:text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {zonasCatalogo.map((z) => (
                       <option key={z.id} value={z.id}>

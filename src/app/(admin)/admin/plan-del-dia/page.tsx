@@ -37,6 +37,8 @@ function PlanDelDiaContent() {
     confirmarEliminarTarea,
     handleReabrirTarea,
     handleMoverManana,
+    handleCambiarZonaTarea,
+    handleCambiarHoraTarea,
   } = usePlanDelDiaHook();
 
   return (
@@ -73,6 +75,8 @@ function PlanDelDiaContent() {
               onReabrir={handleReabrirTarea}
               onMoverManana={handleMoverManana}
               onEliminar={solicitarEliminarTarea}
+              onCambiarZona={handleCambiarZonaTarea}
+              onCambiarHora={handleCambiarHoraTarea}
             />
           ))}
         </div>

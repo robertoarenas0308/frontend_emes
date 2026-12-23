@@ -50,4 +50,21 @@ export const planDelDiaService = {
     );
     return data;
   },
+
+  actualizarZonaTarea: async (tareaZonaId: string, zonaId: string) => {
+    const { data } = await api.patch(`/tarea_zona/${tareaZonaId}/zona`, {
+      zonaId,
+    });
+    return data;
+  },
+
+  actualizarHoraTarea: async (
+    tareaZonaId: string,
+    horaLimite: string | null,
+  ) => {
+    const { data } = await api.patch(`/tarea_zona/${tareaZonaId}/hora-limite`, {
+      horaLimite,
+    });
+    return data;
+  },
 };
